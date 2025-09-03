@@ -1,0 +1,57 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+     <h:head>
+        <title>FPOE</title>
+        <style>
+            .btn {
+                width: 100%;
+                margin: 5px 0;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+        </style>
+    </h:head>
+
+    <h:body>
+        <p:panelGrid columns="3">
+            <h1>Matricula Academica </h1>
+            <p:graphicImage value="https://tierrabaja.wordpress.com/wp-content/uploads/2017/03/univalle-logo-01.png" style="display: block; margin-left: auto; margin-right: auto; width: 15%;" />
+            <h1>Proyecto final</h1>
+        </p:panelGrid>
+
+        
+
+        <h:panelGrid columns="3" style="vertical-align: ">
+            <p:card title="Gestion de registros" >
+                <h:form>
+                    <p:commandButton icon="" action="Gestionar/Docente.xhtml?faces-redirect=true" value="Gestionar Docentes" />
+                    <p:spacer width="3" />
+                    <p:commandButton icon="" action="Gestionar/Asignatura.xhtml?faces-redirect=true" value="Gestionar Asignaturas" />
+                </h:form>
+            </p:card>
+            <p:card title="Gestion de tiempos">
+                <h:form>
+                    <p:commandButton icon="" action="Gestionar/Periodo.xhtml?faces-redirect=true" value="Gestionar Periodo" />
+                    <p:spacer width="3" />
+                    <p:commandButton icon="" action="Gestionar/Programa.xhtml?faces-redirect=true" value="Programa Academico" />
+                </h:form>
+            </p:card>
+            <p:card title="Gestion de los cursos">
+                <h:form>
+                    <p:commandButton icon="" action="Curso/Curso.xhtml?faces-redirect=true" value="Guardar Cursos"  />
+                    <p:spacer width="3" />
+                    <p:commandButton icon="" action="Gestionar/ProgramacionAcademica.xhtml?faces-redirect=true" value="Programacion Academica" />
+                </h:form>
+            </p:card>
+        </h:panelGrid>
+
+
+    </h:body>
+</html>
+

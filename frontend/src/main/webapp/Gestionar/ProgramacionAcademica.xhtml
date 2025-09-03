@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="windows-1252"?>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/XHtml.xhtml to edit this template
+-->
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+    <h:head>
+        <title>Consultar Programación Académica</title>
+    </h:head>
+    <h:body>
+        <h:form id="form">
+            <p:panel header="Consultar Programación Académica">
+                <h:panelGrid columns="2">
+
+                    <p:panelGrid columns="3">
+                        <p:outputLabel for="periodo" value="Periodo: " />
+                        <p:selectOneMenu id="periodo" editable="false" 
+                                         value="#{consultarProgramacionControlador.periodoSeleccionado}"
+                                         converter="selectOneConverter">
+                            <f:selectItem itemLabel="Seleccione el periodo" itemValue="#{null}" />
+                            <f:selectItems value="#{consultarProgramacionControlador.todosLosPeriodos}"
+                                           var="periodo" itemLabel="#{periodo.toString()}" itemValue="#{periodo.id}" />
+                        </p:selectOneMenu>
+                        <p:commandButton  
+                                         icon="pi pi-search" 
+                                         action="#{consultarProgramacionControlador.buscarPorSemestre()}" 
+                                         process="@this periodo" update="resultados" />
+
+                    </p:panelGrid>
+                    <p:message for="periodo" />
+
+
+                    <p:panelGrid columns="3">
+                        <p:outputLabel value ="Codigo Asignatura : " for ="code" />                    
+                        <p:inputText id="code" 
+                                     value="#{consultarProgramacionControlador.codigoAsignatura}"/>
+                        <p:commandButton 
+                                         icon="pi pi-search" 
+                                         action="#{consultarProgramacionControlador.buscarPorCodigo()}" 
+                                         process="@this code" update="resultados" />
+                    </p:panelGrid>
+                    <p:message for="code"/>        
+
+
+
+
+                </h:panelGrid>
+                <p:messages id ="messages" globalOnly="true"  />
+
+                <f:facet name="footer">
+                    <p:commandButton value="Cancelar" action="#{consultarProgramacionControlador.cancelar()}" update="form" process="@this" />
+                </f:facet>
+            </p:panel>
+
+
+
+
+            <p:dataTable id="resultados" var="curso" value="#{consultarProgramacionControlador.resultados}">
+                <p:column headerText="Grupo">
+                    <h:outputText value="#{curso.grupo}" />
+                </p:column>
+                <p:column headerText="Cupos Programados">
+                    <h:outputText value="#{curso.totalCupos}" />
+                </p:column>
+            </p:dataTable>
+
+        </h:form>
+        <div style="position: absolute; top: 12px; right: 15px;">
+            <p:commandButton type="buttom"
+                             style="font-size: 6rem"
+                             icon="pi pi-home"
+                             onclick="window.history.go(-1);return false" styleClass="rounded-button ui-button-raised" />
+        </div>
+    </h:body>
+</html>
+

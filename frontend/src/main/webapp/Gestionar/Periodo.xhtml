@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="windows-1252"?>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/XHtml.xhtml to edit this template
+-->
+<!DOCTYPE html>
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+    <h:head>
+        <title>Periodo Academico</title>
+    </h:head>
+    <h:body>
+        <h:form id="form">
+            <p:card>
+                <f:facet name="title">
+                    Crear Periodos Académicos
+                </f:facet>
+
+
+                <h:panelGrid columns="3" id="grid">
+                    <p:outputLabel value="Mes Inicia" for="mesIni"/>
+                    <p:selectOneMenu id="mesIni" value="#{periodoControlador.mesInicia}" converter="monthConverter">
+                        <f:selectItems value="#{periodoControlador.meses}" var="mesIni" itemValue="#{mesIni}" itemLabel="#{mesIni}" />
+                    </p:selectOneMenu>
+                    <p:message for="mesIni"/>
+
+                    <p:outputLabel value="Mes Finaliza" for="mesFin"/>
+                    <p:selectOneMenu id="mesFin" value="#{periodoControlador.mesFinaliza}" converter="monthConverter">
+                        <f:selectItems value="#{periodoControlador.meses}" var="mes" itemValue="#{mes}" itemLabel="#{mes}" />
+                    </p:selectOneMenu>
+                    <p:message for="mesFin"/>
+
+                    <p:outputLabel value ="Ano Inicio : " for ="anioIni"/>
+                    <p:inputNumber id ="anioIni" required="true"
+                                   value="#{periodoControlador.anioInicia}"/>
+
+                    <p:message for="anioIni"/>
+
+                    <p:outputLabel value ="Año Finalización : " for ="anioFin"/>
+                    <p:inputNumber id ="anioFin" required="true"
+                                   value="#{periodoControlador.anioFinaliza}"/>  
+
+                    <p:message for="anioFin"/>
+
+                </h:panelGrid>
+
+                <p:messages id ="messages" globalOnly="true" showDetail="true"/>
+
+                <f:facet name = "footer">
+                    <p:commandButton value ="Guardar" 
+                                     icon="pi pi-save"
+                                     action="#{periodoControlador.save()}"
+                                     update="@all" process="@form" />
+                    <p:spacer width="2"/>
+                    <p:commandButton value ="Cancelar" 
+                                     icon="pi pi-times" 
+                                     action="#{periodoControlador.cancel()}"
+                                     update="@form" process="@this" />
+                </f:facet>
+
+            </p:card>
+        </h:form>
+
+        <p:card>
+            <p:dataTable id="table" var="per" value="#{periodoControlador.periodos}" >
+                <p:column headerText="Mes Inicio" >
+                    #{per.mesInicia}
+                </p:column>
+                <p:column headerText="Año Inicio"> 
+                    #{per.anioInicia} 
+                </p:column>
+                <p:column headerText="Mes Finaliza"> 
+                    #{per.mesFinaliza} 
+                </p:column>
+                <p:column headerText="Año Finaliza"> 
+                    #{per.anioFinaliza} 
+                </p:column>
+
+            </p:dataTable>     
+        </p:card>
+
+        <div style="position: absolute; top: 12px; right: 15px;">
+            <p:commandButton type="buttom"
+                             style="font-size: 6rem"
+                             icon="pi pi-home"
+                             onclick="window.history.go(-1);return false" styleClass="rounded-button ui-button-raised" />
+        </div>
+    </h:body>
+</html>

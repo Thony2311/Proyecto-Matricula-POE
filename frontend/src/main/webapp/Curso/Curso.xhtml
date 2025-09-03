@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="windows-1252"?>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/XHtml.xhtml to edit this template
+-->
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+    <h:head>
+        <title>#{etq['course.title']}</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    </h:head>
+    <h:body>
+        <f:loadBundle basename="etiquetas" var="etq" />
+        <h:panelGrid columns="1">
+            <h:panelGrid columns="2">
+                <p:panel header="#{etq['course.subject.label']}">
+                    <h:form id="asignaturaForm">
+                        <div>
+                            <h:panelGrid columns="5">
+                                <h:panelGrid columns="1">
+                                    <p:outputLabel value="#{etq['subject.code.label']}" for="asigCode" />
+                                    <h:panelGrid columns="2">
+                                        <p:inputText id="asigCode" required="true"
+                                                     value="#{cursoCrearControlador.asignatura.codigo}" />
+
+                                        <p:commandButton icon="pi pi-search"
+                                                         action="#{cursoCrearControlador.findAsignatura()}"
+                                                         process="@this :asignaturaForm:asigCode"
+                                                         update=":asignaturaForm:asigCode :asignaturaForm:asigName
+                                                         :asignaturaForm:asigCred :asignaturaForm:asigInt messages" />
+                                    </h:panelGrid>
+                                </h:panelGrid>
+
+                                <h:panelGrid columns="1">
+                                    <p:outputLabel value="#{etq['subject.name.label']}" for="asigName" />
+                                    <p:inputText id="asigName" disabled="true"
+                                                 value="#{cursoCrearControlador.asignatura.nombre}" />
+                                </h:panelGrid>
+
+                                <h:panelGrid columns="1">
+                                    <p:outputLabel value="#{etq['subject.credits.label']}" for="asigCred" />
+                                    <p:inputText id="asigCred" disabled="true"
+                                                 value="#{cursoCrearControlador.asignatura.creditos}" />
+                                </h:panelGrid>
+
+                                <h:panelGrid columns="1">
+                                    <p:outputLabel value="#{etq['subject.intensity.label']}" for="asigInt" />
+                                    <p:inputText id="asigInt" disabled="true"
+                                                 value="#{cursoCrearControlador.asignatura.intensidad}" />
+                                </h:panelGrid>
+
+                                <p:message for="asigCode" />
+                            </h:panelGrid>
+
+                        </div>
+                    </h:form>
+                </p:panel>
+
+            </h:panelGrid>
+
+            <p:panel header="#{etq['course.teacher.label']}">
+                <h:form id="docenteForm">
+                    <h:panelGrid columns="5">
+                        <h:panelGrid columns="1">
+                            <p:outputLabel value="#{etq['teacher.code.label']}" for="docNuip" />
+                            <h:panelGrid columns="2">
+                                <p:inputNumber id="docNuip" decimalPlaces="0" emptyValue="" required="true"
+                                               value="#{cursoCrearControlador.docente.nuip}" />
+
+                                <p:commandButton icon="pi pi-search"
+                                                 action="#{cursoCrearControlador.findDocente()}"
+                                                 process="@this :docenteForm:docNuip"
+                                                 update=":docenteForm:docNuip :docenteForm:docName :docenteForm:docPro messages" />
+                            </h:panelGrid>
+                        </h:panelGrid>
+
+                        <h:panelGrid columns="1">
+                            <p:outputLabel value="#{etq['teacher.code.label']}" for="docName" />
+                            <p:inputText id="docName" disabled="true"
+                                         value="#{cursoCrearControlador.docente.nombres.concat(' ').concat(cursoCrearControlador.docente.apellidos)}" />
+                        </h:panelGrid>
+
+                        <h:panelGrid columns="1">
+                            <p:outputLabel value="#{etq['teacher.profession.label']}" for="docPro" />
+                            <p:inputText id="docPro" disabled="true"
+                                         value="#{cursoCrearControlador.docente.profesion}" />
+                        </h:panelGrid>
+
+                        <p:message for="docNuip" />
+                    </h:panelGrid>
+                </h:form>
+            </p:panel>
+
+            <p:panel header="#{etq['course.time.label']}">
+                <div>
+                    <h:form id="horarioForm">
+                        <h:panelGrid columns="5">
+                            <h:panelGrid columns="1">
+                                <p:outputLabel value="#{etq['time.start.label']}" />
+                                <p:inputText id="start" required="true"
+                                             value="#{cursoCrearControlador.horaInicio}"
+                                             converter="localTimeConverter"/>
+                            </h:panelGrid>
+
+                            <h:panelGrid columns="1">
+                                <p:outputLabel value="#{etq['time.end.label']}" />
+                                <p:inputText id="end" required="true" value="#{cursoCrearControlador.horaFinal}"
+                                             converter="localTimeConverter"/>
+                            </h:panelGrid>
+
+                            <h:panelGrid columns="1">
+                                <p:outputLabel value="#{etq['time.day.label']}" for="day"/>
+                                <h:panelGrid columns="2">
+                                    <p:selectOneMenu id="day" value="#{cursoCrearControlador.diaSeleccionado}" converter="dayOfWeekConverter">
+                                        <f:selectItem itemLabel="Seleccione..." itemValue="#{null}" />
+                                        <f:selectItems value="#{cursoCrearControlador.diasDeLaSemana}" var="day" itemValue="#{day}" itemLabel="#{day}" />
+                                    </p:selectOneMenu>
+
+                                    <p:commandButton id="addHorario" icon="pi pi-plus-circle"
+                                                     process="@this :horarioForm:start :horarioForm:end :horarioForm:day"
+                                                     update=":detailsForm :horarioForm messages"
+                                                     action="#{cursoCrearControlador.addHorario()}" />
+                                </h:panelGrid>
+                            </h:panelGrid>
+
+                        </h:panelGrid>
+                    </h:form>
+
+                    <br/>
+
+                    <p:panel header="#{etq['course.times.label']}">
+                        <h:form id="detailsForm">
+                            <p:dataTable id="details" var="detail" lazy="false" value="#{cursoCrearControlador.curso.horarios}">
+                                <p:column headerText="#{etq['time.start.label']}">
+                                    <h:outputText value="#{detail.horaInicio}"/>
+                                </p:column>
+                                <p:column headerText="#{etq['time.end.label']}">
+                                    <h:outputText value="#{detail.horaFinal}"/>
+                                </p:column>
+                                <p:column headerText="#{etq['time.day.label']}">
+                                    <h:outputText value="#{detail.dayWeek}"/>
+                                </p:column>
+                            </p:dataTable>
+                        </h:form>
+                    </p:panel>
+                </div>
+            </p:panel>
+
+
+            <p:panel header="#{etq['course.cupo.label']}">
+                <div>
+                    <h:form id="cupoForm">
+                        <h:panelGrid columns="3">
+                            <h:panelGrid columns="1">
+                                <p:outputLabel value="#{etq['cupo.program.label']}" for="program"/>
+                                <p:selectOneMenu id="program" value="#{cursoCrearControlador.programaSeleccionado}" required="true" converter="programaConverter">
+                                    <f:selectItem itemLabel="Seleccione..." itemValue="#{null}" />
+                                    <f:selectItems value="#{cursoCrearControlador.programasConcatenados}" />
+                                </p:selectOneMenu>
+                            </h:panelGrid>
+
+                            <h:panelGrid columns="1">
+                                <p:outputLabel value="#{etq['cupo.cupo.label']}" />
+                                <h:panelGrid columns="2">
+                                    <p:inputNumber id="cupo" required="true" value="#{cursoCrearControlador.cantidad}" />
+                                    <p:commandButton id="addCupo" icon="pi pi-plus-circle"
+                                                     value="#{etq['action.add']}"
+                                                     process="@this :cupoForm:program :cupoForm:cupo "
+                                                     update=":cupoxProgramaForm :cupoForm :cupoTotalForm messages"
+                                                     action="#{cursoCrearControlador.addCupo()}" />
+                                </h:panelGrid>
+                            </h:panelGrid>
+                        </h:panelGrid>
+                    </h:form>
+                    <br/>
+                    <p:panel>
+                        <h:form id="cupoxProgramaForm">
+                            <p:dataTable id="details" var="detail" lazy="false" value="#{cursoCrearControlador.curso.cupos}">
+                                <p:column headerText="#{etq['cupo.program.label']}">
+                                    <h:outputText value="#{detail.programaConcatenado}"/>
+                                </p:column>
+                                <p:column headerText="#{etq['cupo.cupo.label']}">
+                                    <h:outputText value="#{detail.cantidad}"/>
+                                </p:column>
+                            </p:dataTable>
+
+                        </h:form>
+                    </p:panel>
+                </div>
+            </p:panel>
+            <div style="position: absolute; bottom: 12px; right: 15px;">
+                <h:form id="cupoTotalForm">
+                    <h:panelGrid columns="1">
+                        <p:outputLabel value="#{etq['course.total.label']}" for="total" />
+                        <p:inputNumber id="total" disabled="true"
+                                       value="#{cursoCrearControlador.curso.totalCupos}" />
+                    </h:panelGrid>
+                    <p:messages for="total"/>
+                </h:form>
+            </div>
+
+            <p:messages id="messages" globalOnly="true" showDetail="true" />
+
+            <br/>
+
+
+            <h:panelGrid columns="2">
+                <h:form id="actionForm">
+                    <h:panelGrid columns="1">
+                        <p:outputLabel value="#{etq['course.group.label']}" for="group" />
+                        <p:inputNumber id="group" required="true"
+                                       value="#{cursoCrearControlador.grupo}" />
+                    </h:panelGrid> 
+                    <br/>
+                    <p:commandButton value="#{etq['action.register']}" icon="pi pi-save" 
+                                     update="@all"
+                                     process="@form"
+                                     action="#{cursoCrearControlador.save()}" />
+                    <p:spacer width="3" />
+                    <p:commandButton value="#{etq['action.cancel']}" icon="pi pi-times" 
+                                     update=":detailsForm :docenteForm :cupoTotalForm :cupoForm :cupoxProgramaForm
+                                     :horarioForm :asignaturaForm  messages" 
+                                     process="@this"
+                                     action="#{cursoCrearControlador.cancel()}" />
+                </h:form>
+            </h:panelGrid>
+
+
+        </h:panelGrid>
+        <div style="position: absolute; top: 12px; right: 15px;">
+            <p:commandButton type="button"
+                             style="font-size: 2rem"
+                             icon="pi pi-home"
+                             onclick="window.history.go(-1);return false" styleClass="rounded-button ui-button-raised" />
+        </div>
+    </h:body>
+</html>

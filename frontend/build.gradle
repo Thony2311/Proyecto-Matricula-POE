@@ -1,0 +1,19 @@
+apply plugin: 'jacoco'
+apply plugin: 'war'
+
+repositories{
+    mavenCentral()
+}
+
+dependencies{
+    compileOnly     'jakarta.platform:jakarta.jakartaee-api:9.1.0'
+
+    testImplementation      'junit:junit:4.13'
+
+    implementation      'org.primefaces:primefaces:12.0.0:jakarta'
+
+    //Incluir en el proyecto, un subproyecto local
+    implementation project(':entidades')
+    implementation project(':fpoe-jpa')
+    implementation project(':backend')
+}

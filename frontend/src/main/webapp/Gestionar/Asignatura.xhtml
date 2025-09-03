@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="windows-1252"?>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/XHtml.xhtml to edit this template
+-->
+<!DOCTYPE html>
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+    <h:head>
+        <title>Asignaturas</title>
+    </h:head>
+        <meta name="viewport" content="width = device-witdh, initial-scale=1.0" />
+    <h:body>
+        <h:form id="form" >
+            <p:card>
+                <f:facet name="title" >
+                    Gestionar Asignaturas
+                </f:facet>
+                
+                <h:panelGrid columns="3" id="grid">
+                    <p:outputLabel value="Codigo: " for="code" />
+                    <h:panelGrid columns="2">
+                        <p:inputText id="code" required="true"  
+                                     value="#{asignaturaControlador.asignatura.codigo}" />
+                        <p:commandButton  
+                                         icon="pi pi-search" 
+                                         action="#{asignaturaControlador.search()}" 
+                                         process="@this code" update="code name credits intensity messages" />
+                    </h:panelGrid>
+                    <p:message for ="code" />
+                    
+                    <p:outputLabel value="Nombre: " for="name" />
+                    <p:inputText id="name" required="true"  
+                                 value="#{asignaturaControlador.asignatura.nombre}" />
+                    <p:message for ="name" />
+                    
+                    <p:outputLabel value="Creditos: " for="credits" />
+                    <p:inputNumber id="credits" required="true" 
+                                   value="#{asignaturaControlador.asignatura.creditos}" />
+                    <p:message for="credits" />
+                   
+                    <p:outputLabel value="Intensidad: " for="intensity" />
+                    <p:inputNumber id="intensity" required="true"  
+                                 value="#{asignaturaControlador.asignatura.intensidad}" />
+                    <p:message for ="intensity" />
+                    
+                </h:panelGrid>
+                
+                <p:messages id="messages" globalOnly="true" showDetail="true" />
+                
+                <f:facet name="footer" >
+                    <p:commandButton value="Guardar" 
+                                     icon="pi pi-save" 
+                                     action="#{asignaturaControlador.save()}" 
+                                     update="@all" process="@form" />
+                    <p:spacer width="3" />
+                    <p:commandButton value="Cancelar" 
+                                     icon="pi pi-times" 
+                                     action="#{asignaturaControlador.cancel()}" 
+                                     update="@form" process="@this" />
+                </f:facet>
+            </p:card>
+        </h:form>
+        
+        
+        <p:card>
+            <p:dataTable id="table" var="as" value="#{asignaturaControlador.asignaturas}" >
+                <p:column headerText="Nuip" >
+                    #{as.codigo}
+                </p:column>
+                <p:column headerText="Nombre"> 
+                    #{as.nombre} 
+                </p:column>
+                <p:column headerText="Creditos"> 
+                    #{as.creditos} 
+                </p:column>
+                <p:column headerText="Intensidad" >
+                    #{as.intensidad}
+                </p:column>
+                
+                <p:column headerText="Acciones">
+                    <h:form>
+                        <p:commandButton icon="pi pi-pencil" 
+                                         update="@all" 
+                                         process="@this">
+                            <f:setPropertyActionListener 
+                                target="#{asignaturaControlador.asignatura}" 
+                                value="#{as}" />
+                        </p:commandButton>
+                    </h:form>
+                </p:column>
+                
+            </p:dataTable>     
+        </p:card>
+        
+        <!-- Despues de buscar como acomodar el boton para que quedara en la parte de arriba y fuera mas 
+                sencillo para la persona que haga uso de este, encontre el uso del div que actua como contenedor
+                para el boton, y al decirle que la posicion sea absoluta del flujo normal del documento y 
+                permite posicionarlo en relacion con su contenedor más cercano-->
+        <div style="position: absolute; top: 12px; right: 15px;">
+            <p:commandButton type="buttom"
+                             style="font-size: 6rem"
+                             icon="pi pi-home"
+                             onclick="window.history.go(-1);return false" styleClass="rounded-button ui-button-raised" />
+        </div>
+        <!-- Había pensado dejarlo abajo y que estuviese en una card, pero al final no me convencio -->
+    </h:body>
+</html>
